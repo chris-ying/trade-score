@@ -11,7 +11,6 @@ function Stock({ setScore, addScore, onComplete }) {
 
   return (
     <div>
-
       {step === 1 && (
         <div className="question">
           <h2>Stock above 20 EMA?</h2>
@@ -148,7 +147,7 @@ function Stock({ setScore, addScore, onComplete }) {
           <button
             onClick={() => {
               addScore(setScore, 1)
-              onComplete()
+              setStep(10)
             }}
           >
             Yes
@@ -167,18 +166,55 @@ function Stock({ setScore, addScore, onComplete }) {
           <button
             onClick={() => {
               addScore(setScore, -1)
+              setStep(10)
+            }}
+          >
+            Yes
+          </button>
+
+          <button onClick={() => setStep(10)}>
+            No
+          </button>
+        </div>
+      )}
+
+      {step === 10 && (
+        <div className="question">
+          <h2>Stock MACD trending up?</h2>
+
+          <button
+            onClick={() => {
+              addScore(setScore, 1)
               onComplete()
             }}
           >
             Yes
           </button>
 
-          <button onClick={() => onComplete()}>
+          <button onClick={() => setStep(11)}>
             No
           </button>
         </div>
       )}
 
+      {step === 11 && (
+        <div className="question">
+          <h2>Stock MACD trending down?</h2>
+
+          <button
+            onClick={() => {
+              addScore(setScore, -1)
+              onComplete()
+            }}
+          >
+            Yes
+          </button>
+
+          <button onClick={onComplete}>
+            No
+          </button>
+        </div>
+      )}
     </div>
   )
 }

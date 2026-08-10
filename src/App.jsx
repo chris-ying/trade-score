@@ -30,23 +30,23 @@ function App() {
   }
 
   const getScoreMessage = () => {
-    if (totalScore >= 6) {
+    if (totalScore >= 10) {
       return 'Strong Bullish Setup'
     }
 
-    if (totalScore >= 3) {
+    if (totalScore >= 5) {
       return 'Bullish Setup'
     }
 
-    if (totalScore > -3) {
+    if (totalScore > -5) {
       return 'Neutral Setup'
     }
 
-    if (totalScore > -6) {
+    if (totalScore > -10) {
       return 'Bearish Setup'
     }
 
-    return 'Strong Bearish Setup'
+    return 'Neutral Setup'
   }
 
   return (

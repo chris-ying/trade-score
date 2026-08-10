@@ -106,7 +106,7 @@ function Spy({ setScore, addScore, onComplete }) {
           <button
             onClick={() => {
               addScore(setScore, 1)
-              onComplete()
+              setStep(7)
             }}
           >
             Yes
@@ -121,6 +121,44 @@ function Spy({ setScore, addScore, onComplete }) {
       {step === 6 && (
         <div className="question">
           <h2>SPY bearish reversal candle?</h2>
+
+          <button
+            onClick={() => {
+              addScore(setScore, -1)
+              setStep(7)
+            }}
+          >
+            Yes
+          </button>
+
+          <button onClick={() => setStep(7)}>
+            No
+          </button>
+        </div>
+      )}
+
+      {step === 7 && (
+        <div className="question">
+          <h2>SPY MACD trending up?</h2>
+
+          <button
+            onClick={() => {
+              addScore(setScore, 1)
+              onComplete()
+            }}
+          >
+            Yes
+          </button>
+
+          <button onClick={() => setStep(8)}>
+            No
+          </button>
+        </div>
+      )}
+
+      {step === 8 && (
+        <div className="question">
+          <h2>SPY MACD trending down?</h2>
 
           <button
             onClick={() => {
