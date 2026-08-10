@@ -11,7 +11,6 @@ function Spy({ setScore, addScore, onComplete }) {
 
   return (
     <div>
-
       {step === 1 && (
         <div className="question">
           <h2>SPY above 20 EMA?</h2>
@@ -169,12 +168,11 @@ function Spy({ setScore, addScore, onComplete }) {
             Yes
           </button>
 
-          <button onClick={() => onComplete()}>
+          <button onClick={onComplete}>
             No
           </button>
         </div>
       )}
-
     </div>
   )
 }

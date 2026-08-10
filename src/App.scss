@@ -22,13 +22,11 @@ body {
 }
 
 h1 {
-  font-size: 56px;
-  margin: 0 0 20px;
+  font-size: 60px;
 }
 
 h2 {
   font-size: 28px;
-  margin: 0 0 20px;
 }
 
 p {
@@ -48,8 +46,12 @@ p {
   color: white;
 }
 
-.question, .rating {
+.question, .results {
   padding: 20px;
+
+  h2 {
+    margin-bottom: 20px;
+  }
 }
 
 button {
@@ -76,4 +78,29 @@ button:hover {
 
 button:active {
   transform: scale(0.98);
+}
+
+.tabs {
+  padding: 10px;
+}
+
+.tabs button {
+  background: #333;
+  color: #bbb;
+  border: 1px solid #4a4a4a;
+}
+
+.tabs button:hover {
+  background: #444;
+}
+
+.tabs .active-tab {
+  background: #f2f2f2;
+  color: #222;
+  border-color: #f2f2f2;
+  transform: scale(1.05);
+
+  &:hover {
+    background: #ccc;
+  }
 }
