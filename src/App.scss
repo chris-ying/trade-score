@@ -47,7 +47,7 @@ p {
 }
 
 .question, .result {
-  padding: 20px;
+  padding: 10px;
 
   h2 {
     margin-bottom: 20px;
@@ -136,6 +136,15 @@ button:active {
   align-items: center;
   justify-content: center;
   gap: 8px;
+}
+
+.stock-history-ticker {
   font-weight: bold;
   color: #ccc;
+}
+
+@media (max-height: 900px) {
+  .container {
+    padding-top: 5vh;
+  }
 }
