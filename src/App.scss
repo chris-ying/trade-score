@@ -9,9 +9,9 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  padding: 30px;
+
+  padding-top: 20vh;
   box-sizing: border-box;
 }
 
@@ -46,7 +46,7 @@ p {
   color: white;
 }
 
-.question, .results {
+.question, .result {
   padding: 20px;
 
   h2 {
@@ -103,4 +103,37 @@ button:active {
   &:hover {
     background: #ccc;
   }
+}
+
+.ticker input {
+  width: 80px;
+  padding: 12px;
+  margin-right: 10px;
+
+  background: #2b2b2b;
+  color: white;
+
+  border: 1px solid #555;
+  border-radius: 8px;
+
+  font-size: 18px;
+  outline: none;
+
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ticker input:focus {
+  border-color: white;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12);
+}
+
+.ticker input::placeholder {
+  color: #777;
+}
+
+.stock-history-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }

@@ -1,12 +1,17 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.scss'
 
 import Spy from './components/Spy'
 import Qqq from './components/Qqq'
+import Ticker from './components/Ticker'
 import Stock from './components/Stock'
-
 import IntradayQqq from './components/IntradayQqq'
 import IntradayStock from './components/IntradayStock'
+
+import {
+  getScoreMessage,
+  getIntradayScoreMessage
+} from './helpers/scoreMessages'
 
 function App() {
   const [mode, setMode] = useState('beforeOpen')
@@ -20,6 +25,11 @@ function App() {
 
   const [intradayQqqScore, setIntradayQqqScore] = useState(0)
   const [intradayStockScore, setIntradayStockScore] = useState(0)
+
+  const [ticker, setTicker] = useState('')
+
+  const [beforeOpenRatings, setBeforeOpenRatings] = useState([])
+  const [intradayRatings, setIntradayRatings] = useState([])
 
   const addScore = (setScore, points) => {
     setScore(score => score + points)
@@ -37,54 +47,40 @@ function App() {
     intradayQqqScore +
     intradayStockScore * 2
 
+  useEffect(() => {
+    if (section === 'complete') {
+      setBeforeOpenRatings(ratings => [
+        ...ratings,
+        {
+          ticker: ticker,
+          score: stockScore
+        }
+      ])
+    }
+  }, [section])
+
+  useEffect(() => {
+    if (intradaySection === 'complete') {
+      setIntradayRatings(ratings => [
+        ...ratings,
+        {
+          ticker: ticker,
+          score: intradayStockScore
+        }
+      ])
+    }
+  }, [intradaySection])
+
   const resetStock = () => {
     setStockScore(0)
-    setSection('stock')
+    setTicker('')
+    setSection('ticker')
   }
 
   const resetIntradayStock = () => {
     setIntradayStockScore(0)
-    setIntradaySection('stock')
-  }
-
-  const getScoreMessage = () => {
-    if (totalScore >= 10) {
-      return 'Strong Bullish Setup'
-    }
-
-    if (totalScore >= 5) {
-      return 'Bullish Setup'
-    }
-
-    if (totalScore <= -10) {
-      return 'Strong Bearish Setup'
-    }
-
-    if (totalScore <= -5) {
-      return 'Bearish Setup'
-    }
-
-    return 'Neutral Setup'
-  }
-
-  const getIntradayScoreMessage = () => {
-    if (intradayTotalScore >= 6) {
-      return 'Strong Bullish Setup'
-    }
-
-    if (intradayTotalScore >= 3) {
-      return 'Bullish Setup'
-    }
-
-    if (intradayTotalScore <= -6) {
-      return 'Strong Bearish Setup'
-    }
-
-    if (intradayTotalScore <= -3) {
-      return 'Bearish Setup'
-    }
-
-    return 'Neutral Setup'
+    setTicker('')
+    setIntradaySection('ticker')
   }
 
   return (
@@ -127,12 +123,27 @@ function App() {
             <Qqq
               setScore={setQqqScore}
               addScore={addScore}
+              onComplete={() => setSection('ticker')}
+            />
+          )}
+
+          {(section === 'spy' || section === 'qqq') && (
+            <button onClick={() => setSection('ticker')}>
+              Skip to Stock
+            </button>
+          )}
+
+          {section === 'ticker' && (
+            <Ticker
+              ticker={ticker}
+              setTicker={setTicker}
               onComplete={() => setSection('stock')}
             />
           )}
 
           {section === 'stock' && (
             <Stock
+              ticker={ticker}
               setScore={setStockScore}
               addScore={addScore}
               onComplete={() => setSection('complete')}
@@ -140,14 +151,27 @@ function App() {
           )}
 
           {section === 'complete' && (
-            <div className="results">
-              <h2>{getScoreMessage()}</h2>
+            <div className="result">
+              <h2>{getScoreMessage(totalScore)}</h2>
+
+              {ticker && (
+                <p>
+                  Ticker: <strong>{ticker}</strong>
+                </p>
+              )}
 
               <button onClick={resetStock}>
-                Rate Another Stock
+                Check Another Stock
               </button>
             </div>
           )}
+
+          {beforeOpenRatings.map((stock, index) => (
+            <div className="stock-history-row" key={index}>
+              <div className="stock-history-ticker">{stock.ticker}:</div>
+              <div className="stock-history-score">{stock.score}</div>
+            </div>
+          ))}
         </>
       )}
 
@@ -160,15 +184,30 @@ function App() {
           </div>
 
           {intradaySection === 'qqq' && (
+            <>
             <IntradayQqq
               setScore={setIntradayQqqScore}
               addScore={addScore}
+              onComplete={() => setIntradaySection('ticker')}
+            />
+
+            <button onClick={() => setIntradaySection('ticker')}>
+              Skip to Stock
+            </button>
+            </>
+          )}
+
+          {intradaySection === 'ticker' && (
+            <Ticker
+              ticker={ticker}
+              setTicker={setTicker}
               onComplete={() => setIntradaySection('stock')}
             />
           )}
 
           {intradaySection === 'stock' && (
             <IntradayStock
+              ticker={ticker}
               setScore={setIntradayStockScore}
               addScore={addScore}
               onComplete={() => setIntradaySection('complete')}
@@ -176,14 +215,30 @@ function App() {
           )}
 
           {intradaySection === 'complete' && (
-            <div className="results">
-              <h2>{getIntradayScoreMessage()}</h2>
+            <div className="result">
+
+              {ticker && (
+                <p>
+                  Ticker: <strong>{ticker}</strong>
+                </p>
+              )}
+
+              <h2>
+                {getIntradayScoreMessage(intradayTotalScore)}
+              </h2>
 
               <button onClick={resetIntradayStock}>
-                Rate Another Stock
+                Check Another Stock
               </button>
             </div>
           )}
+
+          {intradayRatings.map((stock, index) => (
+            <div className="stock-history-row" key={index}>
+              <div className="stock-ticker">{stock.ticker}:</div>
+              <div className="stock-score">{stock.score}</div>
+            </div>
+          ))}
         </>
       )}
     </div>

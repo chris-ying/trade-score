@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-function IntradayStock({ setScore, addScore, onComplete }) {
+function IntradayStock({ ticker, setScore, addScore, onComplete }) {
   const [step, setStep] = useState(1)
 
   const answer = (points) => {
@@ -12,7 +12,7 @@ function IntradayStock({ setScore, addScore, onComplete }) {
     <div>
       {step === 1 && (
         <div className="question">
-          <h2>Stock gap up selloff at open?</h2>
+          <h2>{ticker} gap up selloff at open?</h2>
 
           <button
             onClick={() => {
@@ -31,7 +31,7 @@ function IntradayStock({ setScore, addScore, onComplete }) {
 
       {step === 2 && (
         <div className="question">
-          <h2>Stock gap down bounced at open?</h2>
+          <h2>{ticker} gap down bounced at open?</h2>
 
           <button
             onClick={() => {
@@ -50,7 +50,7 @@ function IntradayStock({ setScore, addScore, onComplete }) {
 
       {step === 3 && (
         <div className="question">
-          <h2>Stock above VWAP?</h2>
+          <h2>{ticker} above VWAP?</h2>
 
           <button onClick={() => answer(1)}>
             Yes
@@ -64,7 +64,7 @@ function IntradayStock({ setScore, addScore, onComplete }) {
 
       {step === 4 && (
         <div className="question">
-          <h2>Stock above 9 EMA?</h2>
+          <h2>{ticker} above 9 EMA?</h2>
 
           <button onClick={() => answer(1)}>
             Yes
@@ -78,7 +78,7 @@ function IntradayStock({ setScore, addScore, onComplete }) {
 
       {step === 5 && (
         <div className="question">
-          <h2>Stock making higher low?</h2>
+          <h2>{ticker} making higher low?</h2>
 
           <button onClick={() => answer(1)}>
             Yes
@@ -92,7 +92,7 @@ function IntradayStock({ setScore, addScore, onComplete }) {
 
       {step === 6 && (
         <div className="question">
-          <h2>Stock making lower high?</h2>
+          <h2>{ticker} making lower high?</h2>
 
           <button
             onClick={() => {

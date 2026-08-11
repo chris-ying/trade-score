@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-function Stock({ setScore, addScore, onComplete }) {
+function Stock({ ticker, setScore, addScore, onComplete }) {
   const [step, setStep] = useState(1)
   const [above20ema, setAbove20ema] = useState(null)
 
@@ -13,7 +13,7 @@ function Stock({ setScore, addScore, onComplete }) {
     <div>
       {step === 1 && (
         <div className="question">
-          <h2>Stock above 20 EMA?</h2>
+          <h2>{ticker} above 20 EMA?</h2>
 
           <button
             onClick={() => {
@@ -39,7 +39,7 @@ function Stock({ setScore, addScore, onComplete }) {
 
       {step === 2 && above20ema === true && (
         <div className="question">
-          <h2>Stock just broke above 20 EMA?</h2>
+          <h2>{ticker} just broke above 20 EMA?</h2>
 
           <button onClick={() => answer(1)}>
             Yes
@@ -53,7 +53,7 @@ function Stock({ setScore, addScore, onComplete }) {
 
       {step === 2 && above20ema === false && (
         <div className="question">
-          <h2>Stock just broke below 20 EMA?</h2>
+          <h2>{ticker} just broke below 20 EMA?</h2>
 
           <button onClick={() => answer(-1)}>
             Yes
@@ -67,7 +67,7 @@ function Stock({ setScore, addScore, onComplete }) {
 
       {step === 3 && (
         <div className="question">
-          <h2>After bullish reversal candle?</h2>
+          <h2>{ticker} after bullish reversal candle?</h2>
 
           <button
             onClick={() => {
@@ -86,7 +86,7 @@ function Stock({ setScore, addScore, onComplete }) {
 
       {step === 4 && (
         <div className="question">
-          <h2>After bearish reversal candle?</h2>
+          <h2>{ticker} after bearish reversal candle?</h2>
 
           <button onClick={() => answer(-1)}>
             Yes
@@ -100,7 +100,7 @@ function Stock({ setScore, addScore, onComplete }) {
 
       {step === 5 && (
         <div className="question">
-          <h2>Stock making higher lows?</h2>
+          <h2>{ticker} making higher lows?</h2>
 
           <button onClick={() => answer(1)}>
             Yes
@@ -114,7 +114,7 @@ function Stock({ setScore, addScore, onComplete }) {
 
       {step === 6 && (
         <div className="question">
-          <h2>Stock making lower highs?</h2>
+          <h2>{ticker || 'Stock'} making lower highs?</h2>
 
           <button onClick={() => answer(-1)}>
             Yes
@@ -128,7 +128,7 @@ function Stock({ setScore, addScore, onComplete }) {
 
       {step === 7 && (
         <div className="question">
-          <h2>Volume spike in the last 3 days?</h2>
+          <h2>{ticker} volume spike in the last 3 days?</h2>
 
           <button onClick={() => answer(1)}>
             Yes
@@ -142,7 +142,7 @@ function Stock({ setScore, addScore, onComplete }) {
 
       {step === 8 && (
         <div className="question">
-          <h2>Stock breakout key resistance?</h2>
+          <h2>{ticker} breakout key resistance?</h2>
 
           <button
             onClick={() => {
@@ -161,7 +161,7 @@ function Stock({ setScore, addScore, onComplete }) {
 
       {step === 9 && (
         <div className="question">
-          <h2>Stock breakdown key support?</h2>
+          <h2>{ticker} breakdown key support?</h2>
 
           <button
             onClick={() => {
@@ -180,7 +180,7 @@ function Stock({ setScore, addScore, onComplete }) {
 
       {step === 10 && (
         <div className="question">
-          <h2>Stock MACD trending up?</h2>
+          <h2>{ticker} MACD trending up?</h2>
 
           <button
             onClick={() => {
@@ -199,7 +199,7 @@ function Stock({ setScore, addScore, onComplete }) {
 
       {step === 11 && (
         <div className="question">
-          <h2>Stock MACD trending down?</h2>
+          <h2>{ticker} MACD trending down?</h2>
 
           <button
             onClick={() => {
