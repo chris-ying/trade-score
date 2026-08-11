@@ -1,16 +1,81 @@
-# React + Vite
+# TradeScore
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+TradeScore is a personal stock trading checklist app designed to help evaluate market conditions and individual stock setups in a more consistent and structured way.
 
-Currently, two official plugins are available:
+The app guides the user through a series of technical-analysis questions and generates a bullish, bearish, or neutral rating based on the answers.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What It Does
 
-## React Compiler
+TradeScore currently supports two modes:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Before Open** — evaluates the broader market and a selected stock before the trading day begins
+- **Intraday** — evaluates market and stock conditions during the trading session
 
-## Expanding the ESLint configuration
+The app includes:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- SPY and QQQ market analysis
+- Stock ticker input
+- Stock-specific technical questions
+- Bullish, bearish, and neutral setup ratings
+- Separate market and stock scoring
+- Ability to reset and rate another stock
+- Mobile access when connected to the same local Wi-Fi network
+
+## Built With
+
+TradeScore is built using:
+
+- React
+- Vite
+- JavaScript
+- JSX
+- SCSS
+
+## Getting Started
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+To access TradeScore from a phone on the same Wi-Fi network:
+
+```bash
+npm run dev -- --host
+```
+
+Then open the Network URL on your phone.
+
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── BeforeOpen.jsx
+│   ├── Intraday.jsx
+│   ├── Spy.jsx
+│   ├── Qqq.jsx
+│   ├── Ticker.jsx
+│   ├── Stock.jsx
+│   ├── IntradayQqq.jsx
+│   └── IntradayStock.jsx
+│
+├── helpers/
+│   └── scoreMessages.js
+│
+├── App.jsx
+└── App.scss
+```
+
+## Purpose
+
+TradeScore was created to provide a more consistent, checklist-based approach to evaluating trading setups.
+
+**For personal use only.** 
